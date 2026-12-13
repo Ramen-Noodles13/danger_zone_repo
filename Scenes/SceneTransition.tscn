@@ -552,10 +552,10 @@ tracks/3/path = NodePath("WhiteSquares/White2:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.3, 1.6666666),
+"times": PackedFloat32Array(0, 0.33333334, 1.6666666),
 "transitions": PackedFloat32Array(0.5, 0.5, 2),
 "update": 0,
-"values": [Vector2(656, 224), Vector2(656, 224), Vector2(-168, 224)]
+"values": [Vector2(728, 224), Vector2(728, 224), Vector2(-168, 224)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -976,17 +976,17 @@ offset_bottom = 656.0
 
 [node name="BackgroundL" type="ColorRect" parent="Background2" unique_id=1557979348]
 material = SubResource("ShaderMaterial_v64gu")
-offset_left = -776.0
+offset_left = -156.44446
 offset_top = -88.0
-offset_right = -19.555542
+offset_right = 600.0
 offset_bottom = 448.0
 color = Color(0, 0, 0, 1)
 
 [node name="BackgroundR" type="ColorRect" parent="Background2" unique_id=537628777]
 material = SubResource("ShaderMaterial_p7sfw")
-offset_left = 1168.0
+offset_left = 600.0
 offset_top = -88.0
-offset_right = 1924.4442
+offset_right = 1356.4445
 offset_bottom = 448.0
 color = Color(0, 0, 0, 1)
 
@@ -1181,9 +1181,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="White" type="ColorRect" parent="WhiteSquares" unique_id=1335266546]
 material = SubResource("ShaderMaterial_uti5q")
-offset_left = 720.0
+offset_left = -112.0
 offset_top = 112.0
-offset_right = 888.00024
+offset_right = 56.000244
 offset_bottom = 152.0
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
@@ -1191,9 +1191,9 @@ metadata/_edit_use_anchors_ = true
 [node name="White4" type="ColorRect" parent="WhiteSquares" unique_id=510011446]
 material = SubResource("ShaderMaterial_uti5q")
 offset_left = 301.35538
-offset_top = 376.0
+offset_top = -80.0
 offset_right = 475.3058
-offset_bottom = 420.89258
+offset_bottom = -35.10742
 rotation = 1.5707964
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
@@ -1201,45 +1201,45 @@ metadata/_edit_use_anchors_ = true
 [node name="White15" type="ColorRect" parent="WhiteSquares" unique_id=1501855119]
 material = SubResource("ShaderMaterial_uti5q")
 offset_left = 96.0
-offset_top = -360.0
+offset_top = 168.0
 offset_right = 324.82645
-offset_bottom = -292.6281
+offset_bottom = 235.37189
 rotation = 1.5707964
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
 
 [node name="White2" type="ColorRect" parent="WhiteSquares" unique_id=1217705036]
 material = SubResource("ShaderMaterial_uti5q")
-offset_left = 656.0
+offset_left = -168.0
 offset_top = 224.0
-offset_right = 911.9998
+offset_right = 87.999756
 offset_bottom = 304.0
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
 
 [node name="White13" type="ColorRect" parent="WhiteSquares" unique_id=848667258]
 material = SubResource("ShaderMaterial_uti5q")
-offset_left = -392.0
+offset_left = 352.0
 offset_top = 312.0
-offset_right = -40.0
+offset_right = 704.0
 offset_bottom = 328.0
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
 
 [node name="White18" type="ColorRect" parent="WhiteSquares" unique_id=398149387]
 material = SubResource("ShaderMaterial_uti5q")
-offset_left = -392.0
+offset_left = 512.0
 offset_top = 128.0
-offset_right = -40.0
+offset_right = 864.0
 offset_bottom = 168.0
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
 
 [node name="White10" type="ColorRect" parent="WhiteSquares" unique_id=1668986017]
 material = SubResource("ShaderMaterial_uti5q")
-offset_left = -328.0
+offset_left = 424.0
 offset_top = -24.0
-offset_right = -96.0
+offset_right = 656.0
 offset_bottom = 56.0
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
@@ -1247,9 +1247,9 @@ metadata/_edit_use_anchors_ = true
 [node name="White11" type="ColorRect" parent="WhiteSquares" unique_id=660532838]
 material = SubResource("ShaderMaterial_uti5q")
 offset_left = 480.0
-offset_top = -408.0
+offset_top = 88.0
 offset_right = 773.686
-offset_bottom = -347.83472
+offset_bottom = 148.16528
 rotation = 1.5707964
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
@@ -1257,9 +1257,9 @@ metadata/_edit_use_anchors_ = true
 [node name="White8" type="ColorRect" parent="WhiteSquares" unique_id=1136538158]
 material = SubResource("ShaderMaterial_uti5q")
 offset_left = 328.0
-offset_top = -344.0
+offset_top = 112.0
 offset_right = 584.0
-offset_bottom = -264.0
+offset_bottom = 192.0
 rotation = 1.5707964
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
@@ -1267,9 +1267,9 @@ metadata/_edit_use_anchors_ = true
 [node name="White9" type="ColorRect" parent="WhiteSquares" unique_id=39248686]
 material = SubResource("ShaderMaterial_uti5q")
 offset_left = 392.0
-offset_top = 384.0
+offset_top = -72.0
 offset_right = 648.0
-offset_bottom = 419.7025
+offset_bottom = -36.297485
 rotation = 1.5707964
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
@@ -1277,69 +1277,70 @@ metadata/_edit_use_anchors_ = true
 [node name="White3" type="ColorRect" parent="WhiteSquares" unique_id=1274171413]
 material = SubResource("ShaderMaterial_uti5q")
 offset_left = 200.0
-offset_top = 424.0
+offset_top = -192.0
 offset_right = 456.0
-offset_bottom = 512.0
+offset_bottom = -104.0
 rotation = 1.5707964
 offset_transform_enabled = true
 metadata/_edit_use_anchors_ = true
 
 [node name="White5" type="ColorRect" parent="WhiteSquares" unique_id=722488942]
 material = SubResource("ShaderMaterial_h6ebp")
-offset_left = 768.0
+offset_left = -72.0
 offset_top = 160.0
-offset_right = 912.0
+offset_right = 71.99994
 offset_bottom = 216.0
 metadata/_edit_use_anchors_ = true
 
 [node name="White14" type="ColorRect" parent="WhiteSquares" unique_id=1057681217]
 material = SubResource("ShaderMaterial_h6ebp")
-offset_left = -360.0
+offset_left = 408.0
 offset_top = 200.0
+offset_right = 768.0
 offset_bottom = 272.0
 metadata/_edit_use_anchors_ = true
 
 [node name="White12" type="ColorRect" parent="WhiteSquares" unique_id=1598819981]
 material = SubResource("ShaderMaterial_h6ebp")
-offset_left = -160.0
+offset_left = 560.0
 offset_top = 72.0
-offset_right = -16.0
+offset_right = 704.0
 offset_bottom = 120.0
 metadata/_edit_use_anchors_ = true
 
 [node name="White6" type="ColorRect" parent="WhiteSquares" unique_id=895980187]
 material = SubResource("ShaderMaterial_h6ebp")
 offset_left = 232.0
-offset_top = -376.0
+offset_top = -8.0
 offset_right = 508.23138
-offset_bottom = -320.0
+offset_bottom = 48.0
 rotation = 1.5707964
 metadata/_edit_use_anchors_ = true
 
 [node name="White7" type="ColorRect" parent="WhiteSquares" unique_id=95436905]
 material = SubResource("ShaderMaterial_h6ebp")
 offset_left = 96.0
-offset_top = 448.0
+offset_top = -15.999996
 offset_right = 210.24792
-offset_bottom = 503.99988
+offset_bottom = 39.99988
 rotation = 1.5707964
 metadata/_edit_use_anchors_ = true
 
 [node name="White16" type="ColorRect" parent="WhiteSquares" unique_id=1615142605]
 material = SubResource("ShaderMaterial_h6ebp")
 offset_left = 528.0
-offset_top = -360.0
+offset_top = 160.79338
 offset_right = 831.3388
-offset_bottom = -325.1571
+offset_bottom = 195.63628
 rotation = 1.5707964
 metadata/_edit_use_anchors_ = true
 
 [node name="White17" type="ColorRect" parent="WhiteSquares" unique_id=1113372264]
 material = SubResource("ShaderMaterial_h6ebp")
 offset_left = 232.0
-offset_top = -208.0
+offset_top = 296.0
 offset_right = 413.6859
-offset_bottom = -173.1571
+offset_bottom = 330.8429
 rotation = 1.5707964
 metadata/_edit_use_anchors_ = true
 
@@ -1347,18 +1348,18 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Black1" type="ColorRect" parent="BlackSquares" unique_id=701577617]
 material = SubResource("ShaderMaterial_upt8q")
-offset_left = -448.0
+offset_left = 328.0
 offset_top = 216.0
-offset_right = -56.0
+offset_right = 720.0
 offset_bottom = 256.0
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Black11" type="ColorRect" parent="BlackSquares" unique_id=179415129]
 material = SubResource("ShaderMaterial_upt8q")
-offset_left = -392.0
+offset_left = 384.0
 offset_top = 80.0
-offset_right = -16.0
+offset_right = 760.0
 offset_bottom = 96.0
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1366,9 +1367,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Black5" type="ColorRect" parent="BlackSquares" unique_id=886380426]
 material = SubResource("ShaderMaterial_upt8q")
 offset_left = 472.0
-offset_top = 456.0
+offset_top = -184.0
 offset_right = 864.0
-offset_bottom = 496.0
+offset_bottom = -144.0
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1376,27 +1377,27 @@ metadata/_edit_use_anchors_ = true
 [node name="Black9" type="ColorRect" parent="BlackSquares" unique_id=1467579201]
 material = SubResource("ShaderMaterial_upt8q")
 offset_left = 72.0
-offset_top = -440.0
+offset_top = 136.0
 offset_right = 464.0
-offset_bottom = -394.0496
+offset_bottom = 181.95041
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Black2" type="ColorRect" parent="BlackSquares" unique_id=2090515960]
 material = SubResource("ShaderMaterial_pbne3")
-offset_left = 776.0
+offset_left = -80.0
 offset_top = 248.0
-offset_right = 1119.9995
+offset_right = 263.99963
 offset_bottom = 296.0
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Black10" type="ColorRect" parent="BlackSquares" unique_id=539999668]
 material = SubResource("ShaderMaterial_pbne3")
-offset_left = -424.0
+offset_left = 328.0
 offset_top = 8.0
-offset_right = -56.0
+offset_right = 696.0
 offset_bottom = 48.0
 pivot_offset = Vector2(0, 16)
 color = Color(0, 0, 0, 1)
@@ -1405,9 +1406,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Black3" type="ColorRect" parent="BlackSquares" unique_id=1808723606]
 material = SubResource("ShaderMaterial_pbne3")
 offset_left = 200.0
-offset_top = 456.0
+offset_top = -16.0
 offset_right = 415.73553
-offset_bottom = 504.00006
+offset_bottom = 32.00006
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1415,9 +1416,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Black4" type="ColorRect" parent="BlackSquares" unique_id=1532837380]
 material = SubResource("ShaderMaterial_pbne3")
 offset_left = 320.0
-offset_top = -440.0
+offset_top = -32.0
 offset_right = 535.73553
-offset_bottom = -392.0
+offset_bottom = 16.0
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1425,9 +1426,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Black12" type="ColorRect" parent="BlackSquares" unique_id=1278035299]
 material = SubResource("ShaderMaterial_pbne3")
 offset_left = 80.0
-offset_top = 536.0
+offset_top = -15.999996
 offset_right = 174.73552
-offset_bottom = 562.704
+offset_bottom = 10.703983
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1435,9 +1436,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Black6" type="ColorRect" parent="BlackSquares" unique_id=1786632084]
 material = SubResource("ShaderMaterial_pbne3")
 offset_left = 472.0
-offset_top = -352.0
+offset_top = 221.02483
 offset_right = 730.7107
-offset_bottom = -317.88434
+offset_bottom = 255.14049
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1445,18 +1446,18 @@ metadata/_edit_use_anchors_ = true
 [node name="Black7" type="ColorRect" parent="BlackSquares" unique_id=430131702]
 material = SubResource("ShaderMaterial_pbne3")
 offset_left = 520.0
-offset_top = 440.0
+offset_top = 159.40495
 offset_right = 787.3057
-offset_bottom = 453.53735
+offset_bottom = 172.9423
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 
 [node name="Black8" type="ColorRect" parent="BlackSquares" unique_id=932479118]
 material = SubResource("ShaderMaterial_pbne3")
 offset_left = 312.0
-offset_top = 624.0
+offset_top = 208.0
 offset_right = 579.3057
-offset_bottom = 658.1156
+offset_bottom = 242.1156
 rotation = 1.5707964
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
@@ -1473,52 +1474,46 @@ offset_bottom = 440.0
 
 [node name="Red" type="ColorRect" parent="PaletteSwapFilters" unique_id=309270221]
 material = SubResource("ShaderMaterial_g7g1a")
-offset_left = -704.0
-offset_top = -16.0
-offset_right = 176.0
-offset_bottom = 57.68817
+offset_left = -192.00003
+offset_top = 368.00003
+offset_right = 688.0
+offset_bottom = 441.68823
 rotation = -0.7853982
 
 [node name="Red2" type="ColorRect" parent="PaletteSwapFilters" unique_id=1200415831]
 material = SubResource("ShaderMaterial_g7g1a")
-offset_left = -744.0
-offset_top = -64.0
-offset_right = 136.0
-offset_bottom = 75.11755
+offset_left = -136.0
+offset_top = 448.0
+offset_right = 744.0
+offset_bottom = 587.1174
 rotation = -0.7853982
 
 [node name="Red3" type="ColorRect" parent="PaletteSwapFilters" unique_id=114339955]
 material = SubResource("ShaderMaterial_g7g1a")
-offset_left = -688.0
-offset_top = -23.999939
-offset_right = 192.0
-offset_bottom = -3.317871
+offset_left = -1.5258789e-05
+offset_top = 544.00006
+offset_right = 880.0
+offset_bottom = 564.6821
 rotation = -0.7853982
 
 [node name="Red4" type="ColorRect" parent="PaletteSwapFilters" unique_id=380753828]
 material = SubResource("ShaderMaterial_g7g1a")
-offset_left = -696.0
-offset_top = -24.0
-offset_right = 184.0
-offset_bottom = -3.3179321
+offset_left = 144.0
+offset_top = 566.254
+offset_right = 1024.0
+offset_bottom = 586.9361
 rotation = -0.7853982
 
 [node name="Red5" type="ColorRect" parent="PaletteSwapFilters" unique_id=872062168]
 material = SubResource("ShaderMaterial_g7g1a")
-offset_left = -704.0
-offset_top = -16.0
-offset_right = 176.0
-offset_bottom = 45.264893
-rotation = -0.7853982
-
-[node name="Red6" type="ColorRect" parent="PaletteSwapFilters" unique_id=314380140]
-offset_left = -720.0
-offset_top = -40.000008
-offset_right = 160.0
-offset_bottom = 21.264885
+offset_left = 215.99997
+offset_top = 558.25397
+offset_right = 1095.9999
+offset_bottom = 619.51886
 rotation = -0.7853982
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=671627988]
 libraries/ = SubResource("AnimationLibrary_hnr0x")
+autoplay = &"load"
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

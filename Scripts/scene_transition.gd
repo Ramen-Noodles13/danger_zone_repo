@@ -3,7 +3,8 @@ extends CanvasLayer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:
-	await get_tree().create_timer(5).timeout
+	self.visible = false
+	await get_tree().create_timer(3).timeout
 	change_scene("res://Scenes/main_menu.tscn")
 
 func change_scene(target: String) -> void:

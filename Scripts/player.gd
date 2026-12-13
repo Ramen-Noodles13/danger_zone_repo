@@ -42,6 +42,7 @@ func _ready() -> void:
 	shield_sprite.visible = false
 	health_bar.max_value = max_health
 	regen_timer.timeout.connect(heal_over_time)
+	is_invincible = true
 	
 
 func _physics_process(delta: float) -> void:

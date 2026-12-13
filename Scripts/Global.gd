@@ -27,6 +27,8 @@ func _process(delta: float) -> void:
 	if game_running:
 		time_elapsed += delta
 		time_formatted = format_time(time_elapsed)
+	#if Input.is_action_just_pressed("pause"):
+		#Engine.time_scale = 0
 	#if Input.is_action_just_pressed("normal_speed"):
 		#Engine.time_scale = 1
 	#if Input.is_action_just_pressed("0.5_times_speed"):
