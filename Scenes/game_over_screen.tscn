@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://dam151jkdrfwa"]
+
+[ext_resource type="FontFile" uid="uid://d0shn65p2tk3n" path="res://Assets/Fonts/monogram/monogram.ttf" id="1_0gua7"]
+[ext_resource type="Script" uid="uid://cl4tv35e5rglp" path="res://Scripts/game_over_screen.gd" id="1_e5yba"]
+[ext_resource type="Texture2D" uid="uid://dodm7utc7gypt" path="res://Assets/rect_classic.png" id="2_jb6in"]
+[ext_resource type="AudioStream" uid="uid://t8o3tvk5fcga" path="res://Assets/Sound Effects/click_light.wav" id="2_ladg1"]
+[ext_resource type="AudioStream" uid="uid://cbexkdee408t4" path="res://Assets/Sound Effects/interact.mp3" id="3_un84n"]
+[ext_resource type="Shader" uid="uid://djknw1n42iqxg" path="res://Shaders/strips.gdshader" id="4_ladg1"]
+[ext_resource type="AudioStream" uid="uid://bjhkak5sq7clv" path="res://Assets/Music/Danger Zone Title Screen.wav" id="4_un84n"]
+[ext_resource type="Environment" uid="uid://6ao1vnhbbiqo" path="res://glow.tres" id="8_8t0r8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h6ebp"]
+shader = ExtResource("4_ladg1")
+shader_parameter/color_gap = Color(0.2509804, 0.2509804, 0.2509804, 0)
+shader_parameter/color_stripe = Color(1, 0, 0, 1)
+shader_parameter/divisions = 16.0
+shader_parameter/stripe_bias = 2.0
+shader_parameter/speed = 0.1
+shader_parameter/angle = 0.7
+shader_parameter/skew = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y8man"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk8k2"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5yba"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="GameOverScreen" type="Node" unique_id=2051010228]
+script = ExtResource("1_e5yba")
+button_hover_sfx = ExtResource("2_ladg1")
+button_click_sfx = ExtResource("3_un84n")
+death_screen_soundtrack = ExtResource("4_un84n")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2056792305]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Stripes" type="ColorRect" parent="." unique_id=1194192772]
+material = SubResource("ShaderMaterial_h6ebp")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1509278386]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer" unique_id=126646218]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=185833641]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+texture = ExtResource("2_jb6in")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1727228497]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -92.0
+offset_right = 128.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_0gua7")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[wave amp=50]GAME OVER[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1055139630]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -92.0
+offset_right = 128.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_0gua7")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[wave amp=20]GAME OVER[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="NinePatchRect" parent="." unique_id=1018423570]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = 12.0
+offset_right = 96.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("2_jb6in")
+region_rect = Rect2(0, 0, 5, 5)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="RestartButton" unique_id=2108898223]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Button" type="Button" parent="RestartButton/MarginContainer" unique_id=65565577]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y8man")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kk8k2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e5yba")
+text = "PLAY AGAIN?"
+
+[node name="MenuButton" type="NinePatchRect" parent="." unique_id=625759593]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = 68.0
+offset_right = 48.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("2_jb6in")
+region_rect = Rect2(0, 0, 5, 5)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuButton" unique_id=347318052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Button" type="Button" parent="MenuButton/MarginContainer" unique_id=1754939982]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y8man")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kk8k2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e5yba")
+text = "MENU"
+
+[node name="TimeScoreLabel" type="RichTextLabel" parent="." unique_id=2015715768]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 60.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_0gua7")
+bbcode_enabled = true
+text = "[wave amp=10]Time: 00:00.000[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewHighLabel" type="RichTextLabel" parent="." unique_id=97611864]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -28.0
+offset_right = 96.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_0gua7")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[rainbow freq=0.2][shake rate=20, level=7
+][wave amp=50]NEW BEST TIME![/wave][/shake][/rainbow]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=360012721]
+process_mode = 3
+environment = ExtResource("8_8t0r8")
+
+[connection signal="mouse_entered" from="RestartButton/MarginContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="RestartButton/MarginContainer/Button" to="." method="_on_restart_button_pressed"]
+[connection signal="mouse_entered" from="MenuButton/MarginContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MenuButton/MarginContainer/Button" to="." method="_on_menu_button_pressed"]

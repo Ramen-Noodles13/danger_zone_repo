@@ -1,0 +1,386 @@
+[gd_scene format=3 uid="uid://clny4bd1mlqxk"]
+
+[ext_resource type="Shader" uid="uid://djknw1n42iqxg" path="res://Shaders/strips.gdshader" id="1_28flt"]
+[ext_resource type="Script" uid="uid://e2nvq5w6ople" path="res://Scripts/main_menu.gd" id="1_opfnp"]
+[ext_resource type="Script" uid="uid://crrw3lof6a5ft" path="res://Scripts/text_scroll.gd" id="2_48xlc"]
+[ext_resource type="Shader" uid="uid://ckuosqgmkc5ij" path="res://Shaders/checkerboard.gdshader" id="2_n45e2"]
+[ext_resource type="AudioStream" uid="uid://t8o3tvk5fcga" path="res://Assets/Sound Effects/click_light.wav" id="2_yhxw7"]
+[ext_resource type="FontFile" uid="uid://d0shn65p2tk3n" path="res://Assets/Fonts/monogram/monogram.ttf" id="3_1ehe0"]
+[ext_resource type="AudioStream" uid="uid://cbexkdee408t4" path="res://Assets/Sound Effects/interact.mp3" id="3_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://dodm7utc7gypt" path="res://Assets/rect_classic.png" id="4_ce3w2"]
+[ext_resource type="AudioStream" uid="uid://bjhkak5sq7clv" path="res://Assets/Music/Danger Zone Title Screen.wav" id="4_trj04"]
+[ext_resource type="AudioStream" uid="uid://cs8i22icj4so" path="res://Assets/Sound Effects/game_start.mp3" id="4_vr1f0"]
+[ext_resource type="Environment" uid="uid://6ao1vnhbbiqo" path="res://glow.tres" id="10_16hvj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ehe0"]
+shader = ExtResource("1_28flt")
+shader_parameter/color_gap = Color(0.2509804, 0.2509804, 0.2509804, 0)
+shader_parameter/color_stripe = Color(1, 1, 1, 1)
+shader_parameter/divisions = 32.0
+shader_parameter/stripe_bias = 2.5
+shader_parameter/speed = 0.1
+shader_parameter/angle = 0.2
+shader_parameter/skew = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h6ebp"]
+shader = ExtResource("1_28flt")
+shader_parameter/color_gap = Color(0.2509804, 0.2509804, 0.2509804, 0)
+shader_parameter/color_stripe = Color(1, 0, 0, 1)
+shader_parameter/divisions = 32.0
+shader_parameter/stripe_bias = 2.5
+shader_parameter/speed = 0.1
+shader_parameter/angle = 0.2
+shader_parameter/skew = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ce3w2"]
+shader = ExtResource("1_28flt")
+shader_parameter/color_gap = Color(0.2509804, 0.2509804, 0.2509804, 0)
+shader_parameter/color_stripe = Color(1, 1, 1, 1)
+shader_parameter/divisions = 32.0
+shader_parameter/stripe_bias = 2.5
+shader_parameter/speed = -0.1
+shader_parameter/angle = 0.2
+shader_parameter/skew = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_48xlc"]
+shader = ExtResource("1_28flt")
+shader_parameter/color_gap = Color(0.2509804, 0.2509804, 0.2509804, 0)
+shader_parameter/color_stripe = Color(1, 0, 0, 1)
+shader_parameter/divisions = 32.0
+shader_parameter/stripe_bias = 2.5
+shader_parameter/speed = -0.1
+shader_parameter/angle = 0.2
+shader_parameter/skew = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uti5q"]
+shader = ExtResource("2_n45e2")
+shader_parameter/size = 50.0000023275
+shader_parameter/color1 = Color(0, 0, 0, 0)
+shader_parameter/color2 = Color(1, 0, 0, 0.14117648)
+shader_parameter/speed = 1.0
+shader_parameter/direction_x = 1.0
+shader_parameter/direction_y = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ce3w2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uti5q"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbne3"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="MainMenu" type="Node" unique_id=591243253]
+script = ExtResource("1_opfnp")
+button_hover_sfx = ExtResource("2_yhxw7")
+button_click_sfx = ExtResource("3_yhxw7")
+game_start_sfx = ExtResource("4_vr1f0")
+title_screen_soundtrack = ExtResource("4_trj04")
+
+[node name="Background" type="ColorRect" parent="." unique_id=718138068]
+offset_left = -78.0
+offset_top = -51.0
+offset_right = 716.0
+offset_bottom = 436.0
+color = Color(0, 0, 0, 1)
+
+[node name="Stripes" type="ColorRect" parent="." unique_id=543673998]
+material = SubResource("ShaderMaterial_1ehe0")
+offset_left = -87.0
+offset_top = -35.0
+offset_right = 736.0
+offset_bottom = 60.0
+color = Color(0, 0, 0, 1)
+
+[node name="Stripes4" type="ColorRect" parent="." unique_id=1947866971]
+material = SubResource("ShaderMaterial_h6ebp")
+offset_left = -95.0
+offset_top = -35.0
+offset_right = 728.0
+offset_bottom = 60.0
+color = Color(0, 0, 0, 1)
+
+[node name="Stripes2" type="ColorRect" parent="." unique_id=1762245989]
+material = SubResource("ShaderMaterial_ce3w2")
+offset_left = -87.0
+offset_top = 304.0
+offset_right = 736.0
+offset_bottom = 399.0
+color = Color(0, 0, 0, 1)
+
+[node name="Stripes3" type="ColorRect" parent="." unique_id=1714763696]
+material = SubResource("ShaderMaterial_48xlc")
+offset_left = -79.0
+offset_top = 304.0
+offset_right = 744.0
+offset_bottom = 399.0
+color = Color(0, 0, 0, 1)
+
+[node name="Checkerboard" type="ColorRect" parent="." unique_id=2147349640]
+material = SubResource("ShaderMaterial_uti5q")
+offset_left = -16.0
+offset_top = 64.0
+offset_right = 656.0
+offset_bottom = 296.0
+
+[node name="TextScroll" type="ColorRect" parent="." unique_id=155949004]
+offset_left = -90.0
+offset_top = 12.0
+offset_right = 678.0
+offset_bottom = 47.0
+color = Color(0, 0, 0, 1)
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="TextScroll" unique_id=304262401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("2_48xlc")
+direction = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextScroll/ScrollContainer2" unique_id=762324081]
+layout_mode = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextScroll/ScrollContainer2/HBoxContainer" unique_id=1528272282]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - [/wave]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="TextScroll/ScrollContainer2/HBoxContainer" unique_id=906190275]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - [/wave]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TextScroll" unique_id=1488630480]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("2_48xlc")
+direction = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextScroll/ScrollContainer" unique_id=1865401930]
+layout_mode = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextScroll/ScrollContainer/HBoxContainer" unique_id=847861651]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="TextScroll/ScrollContainer/HBoxContainer" unique_id=1631514689]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=509632610]
+offset_left = -90.0
+offset_top = 312.0
+offset_right = 678.0
+offset_bottom = 347.0
+color = Color(0, 0, 0, 1)
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="ColorRect3" unique_id=143755527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("2_48xlc")
+direction = -1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect3/ScrollContainer2" unique_id=2128580930]
+layout_mode = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect3/ScrollContainer2/HBoxContainer" unique_id=625930344]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - [/wave]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ColorRect3/ScrollContainer2/HBoxContainer" unique_id=1621041708]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - [/wave]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColorRect3" unique_id=1018579466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("2_48xlc")
+direction = -1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect3/ScrollContainer" unique_id=284271100]
+layout_mode = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect3/ScrollContainer/HBoxContainer" unique_id=362875601]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ColorRect3/ScrollContainer/HBoxContainer" unique_id=701068494]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - DANGER ZONE - "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Control" type="Control" parent="." unique_id=1321845772]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="NinePatchRect" parent="Control" unique_id=113364691]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.244446
+offset_top = -20.0
+offset_right = 57.244446
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("4_ce3w2")
+region_rect = Rect2(0, 0, 5, 5)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PlayButton" unique_id=779948705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Button" type="Button" parent="Control/PlayButton/MarginContainer" unique_id=452550613]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_1ehe0")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uti5q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pbne3")
+text = "PLAY"
+
+[node name="Controls" type="RichTextLabel" parent="Control" unique_id=1190586022]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 176.0
+offset_top = 216.0
+offset_right = -176.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave]Controls: WASD to Move	Space to [hint=\"Makes you invincible and destroys enemies and bullets\"]Dash[/hint][/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=550353428]
+process_mode = 3
+environment = ExtResource("10_16hvj")
+
+[node name="HighscoreLabel" type="RichTextLabel" parent="." unique_id=1406573785]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -68.0
+offset_right = 152.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[rainbow freq=0.2][shake rate=20, level=7
+][wave amp=50]BEST TIME: 00:00.000[/wave][/shake][/rainbow]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="Control/PlayButton/MarginContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="Control/PlayButton/MarginContainer/Button" to="." method="_on_button_pressed"]

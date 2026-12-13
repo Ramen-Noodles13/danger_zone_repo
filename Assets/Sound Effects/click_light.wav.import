@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://t8o3tvk5fcga"
+path="res://.godot/imported/click_light.wav-ced6aefdcc85f98ec7544703567d5796.sample"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/click_light.wav"
+dest_files=["res://.godot/imported/click_light.wav-ced6aefdcc85f98ec7544703567d5796.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

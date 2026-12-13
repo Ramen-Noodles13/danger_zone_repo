@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://scttqyvponxc"]
+
+[ext_resource type="Texture2D" uid="uid://cjgvvdw17fvd2" path="res://Assets/Circles/8x8_circle.png" id="1_oduel"]
+[ext_resource type="Script" uid="uid://ddncs63rb0qr7" path="res://Scripts/bullet.gd" id="1_ycag2"]
+[ext_resource type="AudioStream" uid="uid://doehjn71a1p7w" path="res://Assets/Sound Effects/shot.mp3" id="2_6afsh"]
+[ext_resource type="Texture2D" uid="uid://dwjoi3dppilga" path="res://Assets/Circles/8x8_hollow_circle.png" id="2_ycag2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h6ebp"]
+radius = 4.0
+
+[sub_resource type="Curve" id="Curve_ykgnn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_v64gu"]
+curve = SubResource("Curve_ykgnn")
+
+[sub_resource type="Curve" id="Curve_6afsh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99462366, 0.3392858), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2xyv4"]
+curve = SubResource("Curve_6afsh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_upt8q"]
+particle_flag_disable_z = true
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_2xyv4")
+alpha_curve = SubResource("CurveTexture_v64gu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uti5q"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 163.868
+initial_velocity_min = 55.789997
+initial_velocity_max = 94.42
+
+[node name="Bullet" type="Area2D" unique_id=1775781951]
+modulate = Color(1, 0, 0, 1)
+script = ExtResource("1_ycag2")
+shoot_sfx = ExtResource("2_6afsh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1214943762]
+shape = SubResource("CircleShape2D_h6ebp")
+
+[node name="BulletSprite" type="Sprite2D" parent="." unique_id=913110903]
+texture = ExtResource("1_oduel")
+
+[node name="Trail" type="GPUParticles2D" parent="." unique_id=969991077]
+texture = ExtResource("2_ycag2")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_upt8q")
+
+[node name="Explode" type="GPUParticles2D" parent="." unique_id=910332675]
+emitting = false
+amount = 16
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_uti5q")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

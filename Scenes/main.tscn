@@ -1,0 +1,387 @@
+[gd_scene format=3 uid="uid://cbr46tlreiugp"]
+
+[ext_resource type="Script" uid="uid://bm84v2jvhw0p1" path="res://Scripts/main.gd" id="1_8gbba"]
+[ext_resource type="AudioStream" uid="uid://df7637ecupt6u" path="res://Assets/Sound Effects/ding.mp3" id="2_6iyac"]
+[ext_resource type="Texture2D" uid="uid://bn3k51tpbm1pa" path="res://Assets/white_rect.png" id="2_344ge"]
+[ext_resource type="Texture2D" uid="uid://dodm7utc7gypt" path="res://Assets/rect_classic.png" id="2_bo1nx"]
+[ext_resource type="Shader" uid="uid://djknw1n42iqxg" path="res://Shaders/strips.gdshader" id="2_hptm8"]
+[ext_resource type="PackedScene" uid="uid://vr75e4ekql0w" path="res://Scenes/player.tscn" id="3_8gbba"]
+[ext_resource type="FontFile" uid="uid://d0shn65p2tk3n" path="res://Assets/Fonts/monogram/monogram.ttf" id="3_21xkr"]
+[ext_resource type="Shader" uid="uid://7wobattmssjf" path="res://Shaders/chromatic_aberration.gdshader" id="4_21xkr"]
+[ext_resource type="PackedScene" uid="uid://byjdis4nki3v7" path="res://Scenes/spawn_point.tscn" id="4_jjvhh"]
+[ext_resource type="Shader" uid="uid://far66s5rph35" path="res://Shaders/vhs_shader.gdshader" id="5_344ge"]
+[ext_resource type="Shader" uid="uid://chl2btmfe6ext" path="res://Shaders/skew.gdshader" id="5_d1ilt"]
+[ext_resource type="Script" uid="uid://cyfm05plnpa16" path="res://Scripts/health_bar.gd" id="6_ynf5e"]
+[ext_resource type="Environment" uid="uid://6ao1vnhbbiqo" path="res://glow.tres" id="12_fdnlq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v64gu"]
+shader = ExtResource("2_hptm8")
+shader_parameter/color_gap = Color(0, 0, 0, 0)
+shader_parameter/color_stripe = Color(0.83590984, 0, 0.11091187, 0.18039216)
+shader_parameter/divisions = 16.0
+shader_parameter/stripe_bias = 2.5
+shader_parameter/speed = 0.05
+shader_parameter/angle = 0.7854
+shader_parameter/skew = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r1bh0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hptm8"]
+shader = ExtResource("5_d1ilt")
+shader_parameter/strength = -0.5
+
+[sub_resource type="Gradient" id="Gradient_hptm8"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h6ebp"]
+gradient = SubResource("Gradient_hptm8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h6ebp"]
+shader = ExtResource("4_21xkr")
+shader_parameter/r_displacement = Vector2(2, 0)
+shader_parameter/g_displacement = Vector2(0, 2)
+shader_parameter/b_displacement = Vector2(-2, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
+shader = ExtResource("5_344ge")
+shader_parameter/pixel_size = 3.0
+shader_parameter/vhs_intensity = 3.0
+shader_parameter/noise_intensity = 0.15
+shader_parameter/opacity = 0.5
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_h6ebp"]
+vertices = PackedVector2Array(782, -78.34375, 782, 517.8125, -102.47656, 502.15625, -133.45313, -109.63281)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(792, -88, 792, 528, -112, 512, -144, -120)])
+
+[node name="Main" type="Node" unique_id=1539203954]
+script = ExtResource("1_8gbba")
+crank_sfx = ExtResource("2_6iyac")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1184498860]
+offset_left = -152.0
+offset_top = -128.0
+offset_right = 808.0
+offset_bottom = 536.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Scroll" type="ColorRect" parent="." unique_id=741376888]
+material = SubResource("ShaderMaterial_v64gu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.222168
+offset_top = -8.0
+offset_right = 14.222168
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1957297365]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1859191819]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1585904908]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/Control/MarginContainer" unique_id=1002325758]
+material = SubResource("ShaderMaterial_r1bh0")
+layout_mode = 2
+texture = ExtResource("2_344ge")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="TimeLabel" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=2108383012]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 10.0
+offset_right = 488.0
+offset_bottom = 40.0
+theme_override_fonts/normal_font = ExtResource("3_21xkr")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "00:00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrankLabel" type="Label" parent="CanvasLayer/Control" unique_id=1567603917]
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("3_21xkr")
+theme_override_font_sizes/font_size = 32
+text = "Crank: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer/Control" unique_id=1655783835]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 1.0
+offset_right = 488.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("3_21xkr")
+theme_override_font_sizes/font_size = 32
+text = "HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthBarBorder" type="NinePatchRect" parent="CanvasLayer/Control" unique_id=2029704914]
+material = SubResource("ShaderMaterial_hptm8")
+layout_mode = 0
+offset_left = 480.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 40.0
+texture = ExtResource("2_344ge")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="CanvasLayer/Control/HealthBarBorder" unique_id=1803195153]
+use_parent_material = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 5.0
+offset_right = 136.0
+offset_bottom = 19.0
+value = 100.0
+fill_mode = 1
+nine_patch_stretch = true
+texture_progress = SubResource("GradientTexture1D_h6ebp")
+script = ExtResource("6_ynf5e")
+
+[node name="ChromaticAberration" type="ColorRect" parent="CanvasLayer/Control" unique_id=39133147]
+visible = false
+material = SubResource("ShaderMaterial_h6ebp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Glitch" type="ColorRect" parent="CanvasLayer/Control" unique_id=1980510487]
+visible = false
+material = SubResource("ShaderMaterial_6bp64")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Borders" type="Node2D" parent="." unique_id=303560814]
+metadata/_edit_lock_ = true
+
+[node name="KillZone" type="Area2D" parent="Borders" unique_id=1540192644]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/KillZone" unique_id=1031473145]
+position = Vector2(7.6595254, 4.3084817)
+scale = Vector2(0.9760641, 0.97606385)
+build_mode = 1
+polygon = PackedVector2Array(638.10187, 8.392395, 638.10187, 351.6076, 1.8981018, 351.6076, 1.8981018, 8.392395)
+
+[node name="CollisionBorder" type="StaticBody2D" parent="Borders" unique_id=1923050999]
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Borders/CollisionBorder" unique_id=2107791140]
+position = Vector2(-10.232542, -5.755806)
+scale = Vector2(1.0319767, 1.0319767)
+build_mode = 1
+polygon = PackedVector2Array(622.33246, 13.329572, 622.33246, 346.67047, 17.667593, 346.67047, 17.667593, 13.329572)
+
+[node name="ColorRect" type="ColorRect" parent="Borders" unique_id=888805281]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 672.0
+offset_bottom = 16.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Borders" unique_id=1379677752]
+offset_left = -32.0
+offset_top = 344.0
+offset_right = 672.0
+offset_bottom = 392.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Borders" unique_id=1706764891]
+offset_left = -32.0
+offset_top = 416.0
+offset_right = 439.87366
+offset_bottom = 464.8
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Borders" unique_id=1376413477]
+offset_left = 623.19995
+offset_top = 416.0
+offset_right = 1095.0736
+offset_bottom = 464.80005
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1522173832]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_h6ebp")
+
+[node name="Player" parent="." unique_id=1396447674 instance=ExtResource("3_8gbba")]
+position = Vector2(320, 192)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=167869584]
+
+[node name="SpawnPoint" parent="SpawnPoints" unique_id=294587885 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(-118, 74)
+
+[node name="SpawnPoint2" parent="SpawnPoints" unique_id=785597474 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(-110, 218)
+
+[node name="SpawnPoint3" parent="SpawnPoints" unique_id=890924324 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(-118, 338)
+
+[node name="SpawnPoint4" parent="SpawnPoints" unique_id=2085687742 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(-110, 426)
+
+[node name="SpawnPoint5" parent="SpawnPoints" unique_id=202751351 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(24, 440)
+
+[node name="SpawnPoint6" parent="SpawnPoints" unique_id=2003145178 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(192, 440)
+
+[node name="SpawnPoint7" parent="SpawnPoints" unique_id=966863873 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(346, 434)
+
+[node name="SpawnPoint8" parent="SpawnPoints" unique_id=1064015902 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(498, 434)
+
+[node name="SpawnPoint9" parent="SpawnPoints" unique_id=146503817 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(664, 440)
+
+[node name="SpawnPoint10" parent="SpawnPoints" unique_id=1337427339 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(754, 370)
+
+[node name="SpawnPoint11" parent="SpawnPoints" unique_id=1962955751 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(754, 250)
+
+[node name="SpawnPoint12" parent="SpawnPoints" unique_id=549391615 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(754, 146)
+
+[node name="SpawnPoint13" parent="SpawnPoints" unique_id=1349301844 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(754, 34)
+
+[node name="SpawnPoint14" parent="SpawnPoints" unique_id=1175495483 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(712, -72)
+
+[node name="SpawnPoint15" parent="SpawnPoints" unique_id=1844915622 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(592, -70)
+
+[node name="SpawnPoint16" parent="SpawnPoints" unique_id=931752430 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(480, -70)
+
+[node name="SpawnPoint17" parent="SpawnPoints" unique_id=681590708 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(360, -70)
+
+[node name="SpawnPoint18" parent="SpawnPoints" unique_id=507479962 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(256, -78)
+
+[node name="SpawnPoint19" parent="SpawnPoints" unique_id=579854493 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(120, -78)
+
+[node name="SpawnPoint20" parent="SpawnPoints" unique_id=1000374070 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(8, -86)
+
+[node name="SpawnPoint21" parent="SpawnPoints" unique_id=1463070357 groups=["spawn_points"] instance=ExtResource("4_jjvhh")]
+position = Vector2(-118, -60)
+
+[node name="CrankTimer" type="Timer" parent="." unique_id=754144155]
+wait_time = 30.0
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=119019669]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=641573428]
+process_mode = 3
+environment = ExtResource("12_fdnlq")
+
+[node name="Control" type="Control" parent="." unique_id=37866947]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=551946603]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/MarginContainer" unique_id=1658892579]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+texture = ExtResource("2_bo1nx")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1851397886]
+position = Vector2(320, 180)
+zoom = Vector2(0.8, 0.8)
+
+[node name="WhiteScreen" type="CanvasLayer" parent="." unique_id=290038048]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="WhiteScreen" unique_id=1143377966]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.88892
+offset_top = -77.0
+offset_right = 136.88892
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlackScreen" type="CanvasLayer" parent="." unique_id=2075367365]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="BlackScreen" unique_id=1012846779]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.88892
+offset_top = -77.0
+offset_right = 136.88892
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="area_entered" from="Borders/KillZone" to="." method="_on_kill_zone_area_entered"]
+[connection signal="timeout" from="CrankTimer" to="." method="_on_crank_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bhuxunb6yofs1"
+path="res://.godot/imported/laser.mp3-d27e4b9bae24f26215bacdc4d6893c20.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/laser.mp3"
+dest_files=["res://.godot/imported/laser.mp3-d27e4b9bae24f26215bacdc4d6893c20.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
