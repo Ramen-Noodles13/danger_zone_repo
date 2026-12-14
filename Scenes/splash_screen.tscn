@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bm4nl05iqb0vj"]
 
 [ext_resource type="FontFile" uid="uid://d0shn65p2tk3n" path="res://Assets/Fonts/monogram/monogram.ttf" id="1_6b1b0"]
+[ext_resource type="Script" uid="uid://c84q74kf32nja" path="res://Scripts/splash_screen.gd" id="1_wwf30"]
 
 [node name="SplashScreen" type="Control" unique_id=194118870]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wwf30")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=729897189]
 layout_mode = 1
@@ -37,3 +39,13 @@ bbcode_enabled = true
 text = "[wave amp=10]A Game by Unlimited Ramen Studios[/wave]"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1817234009]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

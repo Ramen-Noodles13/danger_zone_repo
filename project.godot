@@ -8,15 +8,22 @@
 
 config_version=5
 
+[DebugMenu]
+
+settings/startup_visibility=1
+
 [application]
 
 config/name="Danger Zone"
+config/description="Bullet Hell thingy
+Made in less than a week for the MFG Gambler's Jam"
+config/version="1.0.1"
 run/main_scene="uid://bm4nl05iqb0vj"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 boot_splash/use_filter=false
-config/icon="uid://biqishgy5nxy3"
+config/icon="uid://f6j6cdfywd5c"
 boot_splash/minimum_display_time=1000
 
 [audio]
@@ -35,7 +42,6 @@ window/size/viewport_width=640
 window/size/viewport_height=360
 window/size/mode=2
 window/stretch/mode="viewport"
-window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 
 [editor_plugins]
@@ -112,4 +118,5 @@ pause={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
 2d/snap/snap_2d_transforms_to_pixel=true

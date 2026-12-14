@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bn3k51tpbm1pa" path="res://Assets/white_rect.png" id="2_344ge"]
 [ext_resource type="Texture2D" uid="uid://dodm7utc7gypt" path="res://Assets/rect_classic.png" id="2_bo1nx"]
 [ext_resource type="Shader" uid="uid://djknw1n42iqxg" path="res://Shaders/strips.gdshader" id="2_hptm8"]
+[ext_resource type="AudioStream" uid="uid://s2mqvfmkuysd" path="res://Assets/Music/Danger Zone Theme.wav" id="2_jkdf5"]
 [ext_resource type="PackedScene" uid="uid://vr75e4ekql0w" path="res://Scenes/player.tscn" id="3_8gbba"]
 [ext_resource type="FontFile" uid="uid://d0shn65p2tk3n" path="res://Assets/Fonts/monogram/monogram.ttf" id="3_21xkr"]
 [ext_resource type="Shader" uid="uid://7wobattmssjf" path="res://Shaders/chromatic_aberration.gdshader" id="4_21xkr"]
@@ -56,6 +57,7 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(792, -88, 792, 528, -11
 
 [node name="Main" type="Node" unique_id=1539203954]
 script = ExtResource("1_8gbba")
+game_soundtrack = ExtResource("2_jkdf5")
 crank_sfx = ExtResource("2_6iyac")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1184498860]
@@ -118,16 +120,17 @@ offset_bottom = 40.0
 theme_override_fonts/normal_font = ExtResource("3_21xkr")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "00:00:00"
+text = "00:00:000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CrankLabel" type="Label" parent="CanvasLayer/Control" unique_id=1567603917]
+[node name="CrankLabel" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1981445864]
 layout_mode = 0
 offset_right = 144.0
 offset_bottom = 48.0
-theme_override_fonts/font = ExtResource("3_21xkr")
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/normal_font = ExtResource("3_21xkr")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
 text = "Crank: 0"
 horizontal_alignment = 1
 vertical_alignment = 1

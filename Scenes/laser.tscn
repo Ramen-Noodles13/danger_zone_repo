@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cvpaoe58gsrd7" path="res://Scripts/laser.gd" id="1_r1bh0"]
 [ext_resource type="AudioStream" uid="uid://c6m5pystnb7je" path="res://Assets/Sound Effects/blink.mp3" id="2_c8ure"]
-[ext_resource type="AudioStream" uid="uid://bhuxunb6yofs1" path="res://Assets/Sound Effects/laser.mp3" id="2_mou6w"]
 [ext_resource type="AudioStream" uid="uid://5xhu67ldvyr2" path="res://Assets/Sound Effects/roblox_laser_gun.mp3" id="3_krwe7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uti5q"]
@@ -26,7 +25,3 @@ points = PackedVector2Array(-640, 0, 640, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1003743807]
 shape = SubResource("RectangleShape2D_uti5q")
-
-[node name="Laser" type="AudioStreamPlayer" parent="." unique_id=1512413429]
-stream = ExtResource("2_mou6w")
-pitch_scale = 2.0

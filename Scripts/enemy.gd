@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export var base_speed: int = randi_range(90, 100)
 @export var base_attack_damage: int = 10
 
+@export var die_sfx: AudioStream
+
 @onready var player: CharacterBody2D = $"../Player"
 @onready var enemy_sprite: Sprite2D = $EnemySprite
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
@@ -52,6 +54,7 @@ func die():
 	speed = 0
 	attack_damage = 0
 	Global.shake(self, 5, 3)
+	SoundManager.play_ui_sound(die_sfx)
 	var tween = get_tree().create_tween()
 	var tween2 = get_tree().create_tween()
 	tween.tween_property(self, "modulate", Color(255.014, 255.014, 255.014, 0.0), 0.2)

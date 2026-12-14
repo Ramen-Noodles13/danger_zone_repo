@@ -4,12 +4,13 @@ extends Node
 @export var spawn_cooldown: float = randf_range(3, 5)
 @export var max_entity_count: int = 10
 
+@export var game_soundtrack: AudioStream
 @export var crank_sfx: AudioStream
 
 @onready var game_camera: Camera2D = $GameCamera
 @onready var player: CharacterBody2D = $Player
 @onready var time_label: RichTextLabel = $CanvasLayer/Control/TimeLabel
-@onready var crank_label: Label = $CanvasLayer/Control/CrankLabel
+@onready var crank_label: RichTextLabel = $CanvasLayer/Control/CrankLabel
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var crank_timer: Timer = $CrankTimer
 @onready var glitch_filter: ColorRect = $CanvasLayer/Control/Glitch
@@ -18,14 +19,16 @@ var crank_level: int = 1
 var current_entity_count: int = 0
 
 func _ready() -> void:
+	SoundManager.play_music(game_soundtrack, 1)
 	Global.game_started.connect(start_cranking)
 	crank_timer.start(crank_cooldown)
 	spawn_timer.start(spawn_cooldown)
 	glitch_filter.visible = false
+	crank_label.bbcode_text = "[shake rate=20, level=" + str(crank_level) + "]CRANK: " + str(crank_level) + "[/shake]"
+
 
 func _process(delta: float) -> void:
 	time_label.text = Global.time_formatted
-	crank_label.text = "Crank: " + str(crank_level)
 	
 func start_cranking():
 	if crank_level <= 2:
@@ -54,7 +57,7 @@ func start_cranking():
 		spawn_cooldown = randf_range(1, 3)
 		spawn_enemies(4, 2, 1)
 		spawn_bullets(4, 1.5, 0.3)
-		spawn_lasers(5, 0.1, 0.3)
+		spawn_lasers(5, 0.2, 0.3)
 		#await get_tree().create_timer(1).timeout
 	elif crank_level == 11:
 		spawn_cooldown = randf_range(1, 2)
@@ -103,7 +106,7 @@ func _on_crank_timer_timeout() -> void:
 		max_entity_count += 5
 		Global.shake(crank_label, 5, 1)
 		await Global.screen_shake(game_camera, 5, 20)
-		
+	crank_label.bbcode_text = "[shake rate=20, level=" + str(crank_level*2) + "]CRANK: " + str(crank_level) + "[/shake]"
 	start_cranking()
 	crank_timer.start(crank_cooldown)
 

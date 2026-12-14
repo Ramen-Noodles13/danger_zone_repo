@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bs8ntvaupbs2n"
+path="res://.godot/imported/heal.mp3-657c98fe41a41a5f3011a3c650820b5d.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/heal.mp3"
+dest_files=["res://.godot/imported/heal.mp3-657c98fe41a41a5f3011a3c650820b5d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

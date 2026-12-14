@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7i4ltfdrxpyl" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://cuh2ck8th1kyo" path="res://Assets/Circles/16x16_circle.png" id="1_hghv2"]
+[ext_resource type="AudioStream" uid="uid://t8o3tvk5fcga" path="res://Assets/Sound Effects/click_light.wav" id="2_afpow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h6ebp"]
 radius = 7.0
@@ -9,6 +10,7 @@ radius = 7.0
 [node name="Enemy" type="CharacterBody2D" unique_id=22514631]
 modulate = Color(1, 0, 0, 1)
 script = ExtResource("1_1f0kj")
+die_sfx = ExtResource("2_afpow")
 
 [node name="EnemySprite" type="Sprite2D" parent="." unique_id=1154902644]
 texture = ExtResource("1_hghv2")

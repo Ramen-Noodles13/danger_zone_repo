@@ -1,6 +1,6 @@
 extends ScrollContainer
 
-@export var max_scroll: int = 916
+@export var max_scroll: int = 916 #916
 @export var direction: int = 0
 @export var speed: int = 2
 @onready var text: RichTextLabel = $HBoxContainer/RichTextLabel

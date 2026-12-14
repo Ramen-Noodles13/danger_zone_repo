@@ -14,11 +14,13 @@ signal game_started
 signal new_highscore
 
 func _ready() -> void:
-	pass
-	
+	SoundManager.set_default_music_bus("Music")
+	SoundManager.set_default_sound_bus("SFX")
+	SoundManager.set_default_ui_sound_bus("UI")
 
 func start_game(): 
 	time_elapsed = 0
+	time_formatted = format_time(time_elapsed)
 	await get_tree().create_timer(5).timeout
 	game_running = true
 	game_started.emit()

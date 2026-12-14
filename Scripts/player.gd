@@ -15,6 +15,7 @@ var health: int = max_health
 @export var afterimage_lifetime: float = 1
 
 @export var damage_sfx: AudioStream
+@export var heal_sfx: AudioStream
 @export var dash_sfx: AudioStream
 @export var clank_sfx: AudioStream
 @export var game_over_sfx: AudioStream
@@ -42,8 +43,7 @@ func _ready() -> void:
 	shield_sprite.visible = false
 	health_bar.max_value = max_health
 	regen_timer.timeout.connect(heal_over_time)
-	is_invincible = true
-	
+	#is_invincible = true
 
 func _physics_process(delta: float) -> void:
 	
@@ -150,6 +150,7 @@ func apply_knockback():
 func heal_over_time():
 	if health < max_health:
 		health += regen_rate
+		SoundManager.play_sound_with_pitch(heal_sfx, randf_range(1.3, 1.5))
 		if health > max_health:
 			health = min(health, max_health)
 	health_bar.update_health(health)

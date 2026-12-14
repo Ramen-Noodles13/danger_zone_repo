@@ -20,14 +20,13 @@ func _ready() -> void:
 	
 	laser.width = 2
 	inner_laser.width = 0
-	laser.rotation_degrees = angle
-	inner_laser.rotation_degrees = angle
+	self.rotation_degrees = angle
 	
 	SoundManager.play_sound_with_pitch(indicator_sfx, randf_range(1, 2))
 	
 	if spinny: 
 		var tween3 = get_tree().create_tween()
-		tween3.tween_property(self, "rotation_degrees", 15, 1).set_trans(Tween.TRANS_SINE)
+		tween3.tween_property(self, "rotation_degrees", angle + randi_range(15, 30), randf_range(0.5, 1)).set_trans(Tween.TRANS_SINE)
 	
 	await get_tree().create_timer(delay).timeout
 	

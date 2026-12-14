@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://bjhkak5sq7clv" path="res://Assets/Music/Danger Zone Title Screen.wav" id="4_trj04"]
 [ext_resource type="AudioStream" uid="uid://cs8i22icj4so" path="res://Assets/Sound Effects/game_start.mp3" id="4_vr1f0"]
 [ext_resource type="Environment" uid="uid://6ao1vnhbbiqo" path="res://glow.tres" id="10_16hvj"]
+[ext_resource type="Script" uid="uid://wf2ocaw7vuc7" path="res://Scripts/custom_tooltip.gd" id="11_t1dhk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ehe0"]
 shader = ExtResource("1_28flt")
@@ -101,18 +102,18 @@ color = Color(0, 0, 0, 1)
 
 [node name="Stripes2" type="ColorRect" parent="." unique_id=1762245989]
 material = SubResource("ShaderMaterial_ce3w2")
-offset_left = -87.0
-offset_top = 304.0
-offset_right = 736.0
-offset_bottom = 399.0
+offset_left = -88.0
+offset_top = 296.0
+offset_right = 735.0
+offset_bottom = 391.0
 color = Color(0, 0, 0, 1)
 
 [node name="Stripes3" type="ColorRect" parent="." unique_id=1714763696]
 material = SubResource("ShaderMaterial_48xlc")
-offset_left = -79.0
-offset_top = 304.0
-offset_right = 744.0
-offset_bottom = 399.0
+offset_left = -80.0
+offset_top = 296.0
+offset_right = 743.0
+offset_bottom = 391.0
 color = Color(0, 0, 0, 1)
 
 [node name="Checkerboard" type="ColorRect" parent="." unique_id=2147349640]
@@ -340,23 +341,43 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_uti5q")
 theme_override_styles/hover = SubResource("StyleBoxFlat_pbne3")
 text = "PLAY"
 
-[node name="Controls" type="RichTextLabel" parent="Control" unique_id=1190586022]
+[node name="ControlsLabel" type="RichTextLabel" parent="Control" unique_id=1190586022]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 176.0
-offset_top = 216.0
+offset_top = 200.0
 offset_right = -176.0
-offset_bottom = -112.0
+offset_bottom = -128.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/normal_font = ExtResource("3_1ehe0")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[wave]Controls: WASD to Move	Space to [hint=\"Makes you invincible and destroys enemies and bullets\"]Dash[/hint][/wave]"
+text = "[wave]Controls: WASD to Move	Space to [hint=\"Makes you invincible temproarily + destroys enemies and bullets\"]Dash[/hint][/wave]"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("11_t1dhk")
+
+[node name="InstructionsLabel" type="RichTextLabel" parent="Control" unique_id=674385963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 176.0
+offset_top = 232.0
+offset_right = -176.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_1ehe0")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave][hint=\"Dodge increasing waves of enemies, bullets, and lasers and see how far you get!	That's it! (¬‿¬)\"]How to Play[/hint][/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_t1dhk")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=550353428]
 process_mode = 3
